@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06
  */
 
-package com.liferay.dynamic.data.mapping.internal.form.field.type.search.location.test;
+package com.liferay.dynamic.data.mapping.form.field.type.internal.search.location.test;
 
 import com.liferay.arquillian.extension.junit.bridge.junit.Arquillian;
 import com.liferay.dynamic.data.mapping.constants.DDMActionKeys;
@@ -84,7 +84,7 @@ public class SearchLocationDDMFormFieldTemplateContextContributorTest {
 	}
 
 	@Test
-	public void testGetGooglePlacesAPIKeyWhenFormInstanceIsPublished()
+	public void testGetParametersWhenFormInstanceIsPublished()
 		throws Exception {
 
 		DDMFormInstance ddmFormInstance = _addDDMFormInstance();
@@ -98,9 +98,7 @@ public class SearchLocationDDMFormFieldTemplateContextContributorTest {
 	}
 
 	@Test
-	public void testGetGooglePlacesAPIKeyWhenUserCanViewGroup()
-		throws Exception {
-
+	public void testGetParametersWhenUserCanViewGroup() throws Exception {
 		_user = UserTestUtil.addGroupUser(_group, RoleConstants.SITE_MEMBER);
 
 		Assert.assertEquals(
@@ -110,9 +108,7 @@ public class SearchLocationDDMFormFieldTemplateContextContributorTest {
 	}
 
 	@Test
-	public void testGetGooglePlacesAPIKeyWhenUserCannotViewGroup()
-		throws Exception {
-
+	public void testGetParametersWhenUserCannotViewGroup() throws Exception {
 		Assert.assertNotEquals(
 			_GOOGLE_PLACES_API_KEY,
 			_getGooglePlacesAPIKey(
